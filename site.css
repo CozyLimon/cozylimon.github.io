@@ -61,3 +61,23 @@ nav:has(:popover-open) button:after{transform:translateY(2px) rotate(225deg)}
   nav button{gap:5px}
   nav button:after{width:4px;height:4px}
 }
+
+#account-open,#account button{font:600 15px/1.5 system-ui;color:#ffdc95;background:#082129f5;border:1px solid #ffdc9566;border-radius:24px;padding:10px 18px;cursor:pointer}
+#account-open{position:fixed;z-index:4;right:20px;top:17px;box-shadow:0 6px 24px #06141844}
+#account-open:hover,#account button:hover,#account #profile-save{color:#14282a;background:#ffdc95}
+#account button:disabled,#account-open:disabled{opacity:.65;cursor:wait}
+#account{width:min(360px,78vw);padding:24px;color:inherit;background:linear-gradient(130deg,#193d43,#102f36);border:1px solid #abcfc855;border-radius:22px}
+#account::backdrop{background:#031419b8}
+#account h2{margin:0 34px 18px 0;font:700 26px/1.2 Georgia}
+#account #account-close{position:absolute;right:12px;top:12px;padding:0;width:36px;height:36px;font-size:22px}
+#account label{display:block;margin:16px 0 0}
+#account input,#account select{box-sizing:border-box;width:100%;margin-top:5px;padding:10px;font:16px system-ui;color:inherit;background:#082129;border:1px solid #abcfc866;border-radius:10px}
+#account small,#account-status{margin:6px 0;color:#d4e5e3;font-size:14px}
+#account button{margin-top:14px}
+#account #account-close{margin:0}
+#account #profile-save{width:100%}
+@media(max-width:1050px){
+  #account-open{top:74px;right:12px;font-size:13px;padding:7px 14px}
+  html:has(#account-open:not([hidden])){scroll-padding-top:124px}
+  body:has(#account-open:not([hidden])) .intro{padding-top:130px}
+}

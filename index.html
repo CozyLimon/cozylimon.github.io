@@ -40,6 +40,32 @@ small{display:block;margin-top:12px}
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#ff85ae" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r=".5"/></svg>Instagram</a>
   </div>
 </nav>
+<button id="account-open" hidden aria-haspopup="dialog">Войти через Google</button>
+<dialog id="account" aria-labelledby="account-title">
+  <button id="account-close" aria-label="Закрыть">×</button>
+  <h2 id="account-title">Мой аккаунт</h2>
+  <form id="profile" hidden>
+    <label>Никнейм
+      <input name="nickname" required minlength="3" maxlength="20" autocomplete="nickname"
+        pattern="[A-Za-zА-Яа-яЁёІіЇїЄєҐґ0-9_\-]{3,20}" aria-describedby="nickname-help">
+    </label>
+    <small id="nickname-help">От 3 до 20 символов. Латиница, русские и украинские буквы, цифры, дефис и подчёркивание.</small>
+    <label>Аватар
+      <select name="avatar">
+        <option value="">Без аватара</option>
+        <option value="fox">🦊 Лиса</option>
+        <option value="owl">🦉 Сова</option>
+        <option value="pine">🌲 Ель</option>
+        <option value="moon">🌙 Луна</option>
+      </select>
+    </label>
+    <button id="profile-save">Сохранить</button>
+  </form>
+  <div id="account-status" role="status"></div>
+  <button id="account-retry" hidden>Повторить</button>
+  <button id="account-logout" hidden>Выйти</button>
+</dialog>
+<script type="module" src="account.js"></script>
 <main>
 <section class="hero" id="home">
 <div class="intro">
